@@ -13,7 +13,7 @@ class AppsActivity final : public UiListActivity {
   void onEnter() override;
 
  private:
-  enum App { APP_HELLO = 0, APP_COUNT };
+  enum App { APP_CALENDAR = 0, APP_HELLO, APP_COUNT };
 
   int listCount() const override { return APP_COUNT; }
   void buildScreen(UiScreen& screen) override;
