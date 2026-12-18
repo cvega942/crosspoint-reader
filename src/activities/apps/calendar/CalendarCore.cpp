@@ -498,7 +498,7 @@ bool expandRecurrence(const char* rrule, const int32_t start, const int32_t span
       for (int i = 0; i < r.byDayCount; ++i) mask |= 1u << r.byDayWd[i];
       if (mask == 0) mask = 1u << weekday(start);
       const int32_t ws0 = start - (weekday(start) - r.wkst + 7) % 7;
-      int k = (r.count == 0 && target > ws0) ? std::max(0, (target - ws0) / (7 * r.interval) - 1) : 0;
+      int k = (r.count == 0 && target > ws0) ? std::max<int32_t>(0, (target - ws0) / (7 * r.interval) - 1) : 0;
       for (int i = 0; i < MAX_PERIODS && !done; ++i, ++k) {
         const int32_t ws = ws0 + static_cast<int32_t>(k) * 7 * r.interval;
         if (ws > rangeEnd) break;
